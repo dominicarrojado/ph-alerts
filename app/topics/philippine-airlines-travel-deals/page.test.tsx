@@ -20,6 +20,9 @@ describe("PhilippineAirlinesTravelDeals", () => {
         name: "Philippine Airlines Travel Deals",
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("columnheader", { name: "Posted" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Subscribe Now" })).toHaveAttribute(
       "href",
       expect.stringMatching(/^\/categories\/travel\/?#subscribe-form$/),

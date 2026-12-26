@@ -127,6 +127,7 @@ export type TravelDeal = {
   imageHeight: number;
   link: string;
   duration: string;
+  postedAt?: string;
 };
 
 export type TravelDeals = Array<TravelDeal>;
