@@ -118,3 +118,21 @@ export type CoeBiddingsInfo = {
   items: CoeBiddings;
   updatedAt: string;
 };
+
+export type TravelDeal = {
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageWidth: number;
+  imageHeight: number;
+  link: string;
+  duration: string;
+};
+
+export type TravelDeals = Array<TravelDeal>;
+
+export type TravelDealsInfo = {
+  items: TravelDeals;
+  updatedAt: string;
+  lastAvailableAt: string;
+};
