@@ -9,6 +9,7 @@ export enum Routes {
   CebuPacificFlights = "/topics/cebu-pacific-flights/",
   JetstarFlights = "/topics/jetstar-flights/",
   TravelokaTravelDeals = "/topics/traveloka-travel-deals/",
+  PhilippineAirlinesTravelDeals = "/topics/philippine-airlines-travel-deals/",
 }
 
 export enum FetchStatus {
@@ -57,6 +58,7 @@ export enum FlightAirline {
 
 export enum TravelDealsService {
   TRAVELOKA_PH = "traveloka-ph",
+  PHILIPPINE_AIRLINES = "philippine-airlines",
 }
 
 export enum Currency {

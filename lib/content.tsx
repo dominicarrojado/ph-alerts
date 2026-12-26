@@ -52,6 +52,10 @@ export const TOPICS_MENU_ITEMS = [
     href: Routes.TravelokaTravelDeals,
   },
   {
+    title: "Philippine Airlines Travel Deals",
+    href: Routes.PhilippineAirlinesTravelDeals,
+  },
+  {
     title: "and more...",
     href: "",
   },
@@ -112,6 +116,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.PhilippineAirlinesTravelDeals,
   },
   {
     id: SubscriptionTopic.PrcResults,
