@@ -51,6 +51,7 @@ Category pages that mix Telegram and email use the `PageSeparator` component bet
 | Traveloka Travel Deals           | `/topics/traveloka-travel-deals/`           | Email (via Travel category)       |
 | Philippine Airlines Travel Deals | `/topics/philippine-airlines-travel-deals/` | Email (via Travel category)       |
 | PRC Exam Results                 | `/topics/prc-exam-results/`                 | Email (via Exam Results category) |
+| Trip.com Travel Deals            | `/topics/trip-com-travel-deals/`            | Email (via Travel category)       |
 
 ## Conventions
 
