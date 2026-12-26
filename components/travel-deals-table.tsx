@@ -19,16 +19,19 @@ import { FetchStatus, TravelDealsService } from "@/lib/enums";
 
 type Props = {
   service: TravelDealsService;
+  dateColumn?: "validity" | "posted";
 };
 
-// The feeds send "-" or "x" when a value is missing
+// The feeds send "-" when a value is missing
 const hasValue = (value?: string) =>
-  !!value && !["", "-", "x"].includes(value.trim());
+  !!value && !["", "-"].includes(value.trim());
 
-export function TravelDealsTable({ service }: Props) {
+export function TravelDealsTable({ service, dateColumn = "validity" }: Props) {
   const [fetchState, travelDealsInfo, getTravelDealsInfo] =
     useGetTravelDealsInfo(service);
   const { items: travelDeals, updatedAt, lastAvailableAt } = travelDealsInfo;
+  const isPosted = dateColumn === "posted";
+  const dateHeader = isPosted ? "Posted" : "Validity";
 
   useEffect(() => {
     getTravelDealsInfo();
@@ -54,7 +57,7 @@ export function TravelDealsTable({ service }: Props) {
           <TableRow className="h-[48px]">
             <TableHead>Promotion</TableHead>
             <TableHead className="hidden text-right sm:table-cell sm:w-[220px]">
-              Validity
+              {dateHeader}
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -98,15 +101,14 @@ export function TravelDealsTable({ service }: Props) {
         <TableRow className="h-[48px]">
           <TableHead>Promotion</TableHead>
           <TableHead className="hidden text-right sm:table-cell sm:w-[220px]">
-            Validity
+            {dateHeader}
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {travelDeals.map(({ title, description, link, duration }, index) => {
-          // The Philippine Airlines feed currently sends links ending in
-          // "undefined". Remove this check once the backend is fixed.
-          const isBrokenLink = !link || link.endsWith("undefined");
+        {travelDeals.map((travelDeal, index) => {
+          const { title, description, link } = travelDeal;
+          const date = isPosted ? travelDeal.postedAt : travelDeal.duration;
 
           return (
             <TableRow
@@ -114,26 +116,26 @@ export function TravelDealsTable({ service }: Props) {
               className="first:h-[112px] sm:first:h-[88px]"
             >
               <TableCell className="align-top font-medium">
-                {isBrokenLink ? (
-                  title
-                ) : (
+                {link ? (
                   <Anchor href={link} isExternal>
                     {title}
                   </Anchor>
+                ) : (
+                  title
                 )}
                 {hasValue(description) && (
                   <p className="mt-1 line-clamp-2 whitespace-pre-line text-xs font-normal text-muted-foreground">
                     {description}
                   </p>
                 )}
-                {hasValue(duration) && (
+                {hasValue(date) && (
                   <p className="mt-1 text-xs font-normal text-muted-foreground sm:hidden">
-                    {duration}
+                    {isPosted ? `${dateHeader} ${date}` : date}
                   </p>
                 )}
               </TableCell>
               <TableCell className="hidden text-right align-top text-xs text-muted-foreground sm:table-cell">
-                {hasValue(duration) ? duration : "-"}
+                {hasValue(date) ? date : "-"}
               </TableCell>
             </TableRow>
           );

@@ -1,3 +1,4 @@
+import { ComponentProps } from "react";
 import { render, screen, within } from "@testing-library/react";
 import { useGetTravelDealsInfo } from "@/lib/api-hooks";
 import { FetchStatus, TravelDealsService } from "@/lib/enums";
@@ -23,6 +24,7 @@ const renderTable = (
   items: Array<TravelDeal>,
   fetchStatus = FetchStatus.Success,
   lastAvailableAt = "",
+  dateColumn?: ComponentProps<typeof TravelDealsTable>["dateColumn"],
 ) => {
   const getTravelDealsInfo = jest.fn();
 
@@ -35,13 +37,16 @@ const renderTable = (
     ]);
 
   const view = render(
-    <TravelDealsTable service={TravelDealsService.TRAVELOKA_PH} />,
+    <TravelDealsTable
+      service={TravelDealsService.TRAVELOKA_PH}
+      dateColumn={dateColumn}
+    />,
   );
 
   return { ...view, getTravelDealsInfo };
 };
 
-// The duration is in the promotion cell on mobile and in its own cell on desktop
+// The date is in the promotion cell on mobile and in its own cell on desktop
 const getCells = () =>
   within(screen.getAllByRole("row")[1]).getAllByRole("cell");
 
@@ -75,8 +80,8 @@ describe("TravelDealsTable", () => {
     ).toBeInTheDocument();
   });
 
-  it.each(["-", "x"])("treats the duration %s as empty", (duration) => {
-    renderTable([createDeal({ duration })]);
+  it("treats a placeholder duration as empty", () => {
+    renderTable([createDeal({ duration: "-" })]);
 
     const [promotion, validity] = getCells();
     expect(promotion).toHaveTextContent(/^Seat saleUp to 50% off$/);
@@ -89,13 +94,61 @@ describe("TravelDealsTable", () => {
     expect(getCells()[0]).toHaveTextContent(/^Seat sale$/);
   });
 
-  it("shows the title as plain text when the link is broken", () => {
-    renderTable([
-      createDeal({ link: "https://www.philippineairlines.comundefined" }),
-    ]);
+  it("shows the title as plain text when the link is empty", () => {
+    renderTable([createDeal({ link: "" })]);
 
     expect(screen.getByText("Seat sale")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it.each([FetchStatus.Loading, FetchStatus.Success])(
+    "shows the date column header when the status is %s",
+    (fetchStatus) => {
+      const { unmount } = renderTable([createDeal()], fetchStatus);
+      expect(
+        screen.getByRole("columnheader", { name: "Validity" }),
+      ).toBeInTheDocument();
+      unmount();
+
+      renderTable([createDeal()], fetchStatus, "", "posted");
+      expect(
+        screen.getByRole("columnheader", { name: "Posted" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Validity")).not.toBeInTheDocument();
+    },
+  );
+
+  it("ignores the post date by default", () => {
+    renderTable([createDeal({ postedAt: "9 November 2026" })]);
+
+    const [promotion, validity] = getCells();
+    expect(promotion).toHaveTextContent(
+      /^Seat saleUp to 50% off1 - 7 December 2026$/,
+    );
+    expect(validity).toHaveTextContent(/^1 - 7 December 2026$/);
+  });
+
+  it("shows the post date in the posted column", () => {
+    renderTable(
+      [createDeal({ postedAt: "9 November 2026" })],
+      FetchStatus.Success,
+      "",
+      "posted",
+    );
+
+    const [promotion, posted] = getCells();
+    expect(promotion).toHaveTextContent(
+      /^Seat saleUp to 50% offPosted 9 November 2026$/,
+    );
+    expect(posted).toHaveTextContent(/^9 November 2026$/);
+  });
+
+  it("treats a missing post date as empty", () => {
+    renderTable([createDeal()], FetchStatus.Success, "", "posted");
+
+    const [promotion, posted] = getCells();
+    expect(promotion).toHaveTextContent(/^Seat saleUp to 50% off$/);
+    expect(posted).toHaveTextContent(/^-$/);
   });
 
   it("shows a message when there are no deals", () => {

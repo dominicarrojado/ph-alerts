@@ -41,7 +41,10 @@ export default function PhilippineAirlinesTravelDeals() {
         <Heading>{title}</Heading>
         <Subheading>{description}</Subheading>
       </div>
-      <TravelDealsTable service={TravelDealsService.PHILIPPINE_AIRLINES} />
+      <TravelDealsTable
+        service={TravelDealsService.PHILIPPINE_AIRLINES}
+        dateColumn="posted"
+      />
       <Paragraph>
         <span className="font-medium">Philippine Airlines (PR)</span> is the
         flag carrier of the Philippines, with domestic and international flights
