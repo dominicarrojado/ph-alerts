@@ -61,7 +61,7 @@ export function TravelDealsTable({ service }: Props) {
         <TableBody>
           {Array.from({ length: 3 }).map((_, index) => (
             <TableRow key={index} className="h-[112px] sm:h-[88px]">
-              <TableCell>
+              <TableCell className="align-top">
                 <Skeleton className="h-5 w-3/4" />
                 <Skeleton className="mt-1 h-8 w-1/2" />
                 <Skeleton className="mt-1 h-4 w-20 sm:hidden" />
@@ -113,7 +113,7 @@ export function TravelDealsTable({ service }: Props) {
               key={`${title}-${index}`}
               className="first:h-[112px] sm:first:h-[88px]"
             >
-              <TableCell className="font-medium">
+              <TableCell className="align-top font-medium">
                 {isBrokenLink ? (
                   title
                 ) : (
