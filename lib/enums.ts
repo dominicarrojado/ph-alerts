@@ -9,6 +9,9 @@ export enum Routes {
   CebuPacificFlights = "/topics/cebu-pacific-flights/",
   JetstarFlights = "/topics/jetstar-flights/",
   TravelokaTravelDeals = "/topics/traveloka-travel-deals/",
+  PhilippineAirlinesTravelDeals = "/topics/philippine-airlines-travel-deals/",
+  PrcExamResults = "/topics/prc-exam-results/",
+  TripComTravelDeals = "/topics/trip-com-travel-deals/",
 }
 
 export enum FetchStatus {
@@ -29,6 +32,7 @@ export enum ApiEndpoint {
   FlightsInfo = "/flight-checker/flights-info",
   CoeBiddingsInfo = "/coe-checker/biddings-info",
   TravelDealsInfo = "/travel-deals-checker/travel-deals-info",
+  PrcResultsInfo = "/prc-results-checker/prc-results-info",
 }
 
 export enum SubscriptionTopic {
@@ -57,6 +61,8 @@ export enum FlightAirline {
 
 export enum TravelDealsService {
   TRAVELOKA_PH = "traveloka-ph",
+  PHILIPPINE_AIRLINES = "philippine-airlines",
+  TRIP_COM_PH = "trip.com-ph",
 }
 
 export enum Currency {

@@ -52,6 +52,18 @@ export const TOPICS_MENU_ITEMS = [
     href: Routes.TravelokaTravelDeals,
   },
   {
+    title: "Philippine Airlines Travel Deals",
+    href: Routes.PhilippineAirlinesTravelDeals,
+  },
+  {
+    title: "PRC Exam Results",
+    href: Routes.PrcExamResults,
+  },
+  {
+    title: "Trip.com Travel Deals",
+    href: Routes.TripComTravelDeals,
+  },
+  {
     title: "and more...",
     href: "",
   },
@@ -82,6 +94,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.TripComTravelDeals,
   },
   {
     id: SubscriptionTopic.TravelDealsTravelokaPh,
@@ -112,6 +125,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.PhilippineAirlinesTravelDeals,
   },
   {
     id: SubscriptionTopic.PrcResults,
@@ -126,6 +140,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.PrcExamResults,
   },
   {
     id: SubscriptionTopic.FeaturesPhAlerts,
@@ -147,22 +162,14 @@ export const NEW_FEATURES_NOTIFICATION_SETTING = NOTIFICATION_SETTINGS.find(
   ({ id }) => id === SubscriptionTopic.FeaturesPhAlerts,
 )!;
 
-export const EXAM_RESULTS_NOTIFICATION_SETTINGS: NotificationSettings = [
-  {
-    id: SubscriptionTopic.PrcResults,
-    title: "📄 Licensure Examination Results (PRC)",
-    description: (
-      <>
-        Receive email notifications when there are new licensure examination
-        results from{" "}
-        <Anchor href="https://www.prc.gov.ph/" isExternal>
-          Professional Regulation Commission
-        </Anchor>
-        .
-      </>
-    ),
-  },
+export const EXAM_RESULTS_SUBSCRIPTION_TOPICS: SubscriptionTopics = [
+  SubscriptionTopic.PrcResults,
 ];
+
+export const EXAM_RESULTS_NOTIFICATION_SETTINGS: NotificationSettings =
+  NOTIFICATION_SETTINGS.filter(({ id }) =>
+    EXAM_RESULTS_SUBSCRIPTION_TOPICS.includes(id),
+  );
 
 export const CEBU_PACIFIC_TELEGRAM_CHANNELS: TelegramPublicChannels = [
   {
