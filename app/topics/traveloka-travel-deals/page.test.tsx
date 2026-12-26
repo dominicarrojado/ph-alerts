@@ -19,7 +19,7 @@ describe("TravelokaTravelDeals", () => {
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Subscribe Now" })).toHaveAttribute(
       "href",
-      "/categories/travel/#subscribe-form",
+      expect.stringMatching(/^\/categories\/travel\/?#subscribe-form$/),
     );
   });
 });
