@@ -19,19 +19,18 @@ import { FetchStatus, TravelDealsService } from "@/lib/enums";
 
 type Props = {
   service: TravelDealsService;
-  dateColumn?: "validity" | "posted";
+  showPostedDate?: boolean;
 };
 
 // The feeds send "-" when a value is missing
 const hasValue = (value?: string) =>
   !!value && !["", "-"].includes(value.trim());
 
-export function TravelDealsTable({ service, dateColumn = "validity" }: Props) {
+export function TravelDealsTable({ service, showPostedDate = false }: Props) {
   const [fetchState, travelDealsInfo, getTravelDealsInfo] =
     useGetTravelDealsInfo(service);
   const { items: travelDeals, updatedAt, lastAvailableAt } = travelDealsInfo;
-  const isPosted = dateColumn === "posted";
-  const dateHeader = isPosted ? "Posted" : "Validity";
+  const dateHeader = showPostedDate ? "Posted" : "Validity";
 
   useEffect(() => {
     getTravelDealsInfo();
@@ -108,7 +107,9 @@ export function TravelDealsTable({ service, dateColumn = "validity" }: Props) {
       <TableBody>
         {travelDeals.map((travelDeal, index) => {
           const { title, description, link } = travelDeal;
-          const date = isPosted ? travelDeal.postedAt : travelDeal.duration;
+          const date = showPostedDate
+            ? travelDeal.postedAt
+            : travelDeal.duration;
 
           return (
             <TableRow
@@ -130,7 +131,7 @@ export function TravelDealsTable({ service, dateColumn = "validity" }: Props) {
                 )}
                 {hasValue(date) && (
                   <p className="mt-1 text-xs font-normal text-muted-foreground sm:hidden">
-                    {isPosted ? `${dateHeader} ${date}` : date}
+                    {showPostedDate ? `${dateHeader} ${date}` : date}
                   </p>
                 )}
               </TableCell>

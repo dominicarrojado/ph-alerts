@@ -1,4 +1,3 @@
-import { ComponentProps } from "react";
 import { render, screen, within } from "@testing-library/react";
 import { useGetTravelDealsInfo } from "@/lib/api-hooks";
 import { FetchStatus, TravelDealsService } from "@/lib/enums";
@@ -24,7 +23,7 @@ const renderTable = (
   items: Array<TravelDeal>,
   fetchStatus = FetchStatus.Success,
   lastAvailableAt = "",
-  dateColumn?: ComponentProps<typeof TravelDealsTable>["dateColumn"],
+  showPostedDate?: boolean,
 ) => {
   const getTravelDealsInfo = jest.fn();
 
@@ -39,7 +38,7 @@ const renderTable = (
   const view = render(
     <TravelDealsTable
       service={TravelDealsService.TRAVELOKA_PH}
-      dateColumn={dateColumn}
+      showPostedDate={showPostedDate}
     />,
   );
 
@@ -110,7 +109,7 @@ describe("TravelDealsTable", () => {
       ).toBeInTheDocument();
       unmount();
 
-      renderTable([createDeal()], fetchStatus, "", "posted");
+      renderTable([createDeal()], fetchStatus, "", true);
       expect(
         screen.getByRole("columnheader", { name: "Posted" }),
       ).toBeInTheDocument();
@@ -133,7 +132,7 @@ describe("TravelDealsTable", () => {
       [createDeal({ postedAt: "9 November 2026" })],
       FetchStatus.Success,
       "",
-      "posted",
+      true,
     );
 
     const [promotion, posted] = getCells();
@@ -144,7 +143,7 @@ describe("TravelDealsTable", () => {
   });
 
   it("treats a missing post date as empty", () => {
-    renderTable([createDeal()], FetchStatus.Success, "", "posted");
+    renderTable([createDeal()], FetchStatus.Success, "", true);
 
     const [promotion, posted] = getCells();
     expect(promotion).toHaveTextContent(/^Seat saleUp to 50% off$/);

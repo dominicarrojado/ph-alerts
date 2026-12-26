@@ -43,7 +43,7 @@ export default function PhilippineAirlinesTravelDeals() {
       </div>
       <TravelDealsTable
         service={TravelDealsService.PHILIPPINE_AIRLINES}
-        dateColumn="posted"
+        showPostedDate
       />
       <Paragraph>
         <span className="font-medium">Philippine Airlines (PR)</span> is the
