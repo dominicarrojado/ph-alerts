@@ -191,7 +191,6 @@ export const TRAVEL_TELEGRAM_CHANNELS: TelegramPublicChannels = [
 ];
 
 export const TRAVEL_SUBSCRIPTION_TOPICS: SubscriptionTopics = [
-  SubscriptionTopic.FlightsJetstarPh,
   SubscriptionTopic.TravelDealsTripComPh,
   SubscriptionTopic.TravelDealsTravelokaPh,
   SubscriptionTopic.TravelDealsPhilippineAirlines,

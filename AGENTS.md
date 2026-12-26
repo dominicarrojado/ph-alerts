@@ -35,10 +35,10 @@ Currently, only **Cebu Pacific Flights** has a Telegram channel (`PHAlertsCebuPa
 
 ## Categories
 
-| Category     | Route                       | Channel type                                            |
-| ------------ | --------------------------- | ------------------------------------------------------- |
-| Travel       | `/categories/travel/`       | Telegram (Cebu Pacific) + Email (Jetstar, travel deals) |
-| Exam Results | `/categories/exam-results/` | Email only                                              |
+| Category     | Route                       | Channel type                                   |
+| ------------ | --------------------------- | ---------------------------------------------- |
+| Travel       | `/categories/travel/`       | Telegram (Cebu Pacific) + Email (travel deals) |
+| Exam Results | `/categories/exam-results/` | Email only                                     |
 
 Category pages that mix Telegram and email use the `PageSeparator` component between the two sections, following the pattern in `app/categories/travel/page.tsx`.
 
@@ -47,7 +47,6 @@ Category pages that mix Telegram and email use the `PageSeparator` component bet
 | Topic                            | Route                                       | Channel                           |
 | -------------------------------- | ------------------------------------------- | --------------------------------- |
 | Cebu Pacific Flights             | `/topics/cebu-pacific-flights/`             | Telegram only                     |
-| Jetstar Flights                  | `/topics/jetstar-flights/`                  | Email (via subscribe page)        |
 | Traveloka Travel Deals           | `/topics/traveloka-travel-deals/`           | Email (via Travel category)       |
 | Philippine Airlines Travel Deals | `/topics/philippine-airlines-travel-deals/` | Email (via Travel category)       |
 | PRC Exam Results                 | `/topics/prc-exam-results/`                 | Email (via Exam Results category) |

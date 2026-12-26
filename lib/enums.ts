@@ -7,7 +7,6 @@ export enum Routes {
   TravelCategory = "/categories/travel/",
   ExamResultsCategory = "/categories/exam-results/",
   CebuPacificFlights = "/topics/cebu-pacific-flights/",
-  JetstarFlights = "/topics/jetstar-flights/",
   TravelokaTravelDeals = "/topics/traveloka-travel-deals/",
   PhilippineAirlinesTravelDeals = "/topics/philippine-airlines-travel-deals/",
   PrcExamResults = "/topics/prc-exam-results/",
@@ -37,7 +36,6 @@ export enum ApiEndpoint {
 
 export enum SubscriptionTopic {
   FlightsCebuPacific = "flights-cebu-pacific",
-  FlightsJetstarPh = "flights-jetstar-ph",
   TravelDealsTripComPh = "travel-deals-trip.com-ph",
   TravelDealsTravelokaPh = "travel-deals-traveloka-ph",
   TravelDealsPhilippineAirlines = "travel-deals-philippine-airlines",
@@ -56,7 +54,6 @@ export enum GoogleAnalyticsEvent {
 
 export enum FlightAirline {
   CEBU_PACIFIC = "cebu-pacific",
-  JETSTAR = "jetstar-ph",
 }
 
 export enum TravelDealsService {
