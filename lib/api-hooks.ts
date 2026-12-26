@@ -8,8 +8,14 @@ import {
   FlightsInfo,
   Subscription,
   SubscriptionTopics,
+  TravelDealsInfo,
 } from "./types";
-import { ApiEndpoint, FetchStatus, FlightAirline } from "./enums";
+import {
+  ApiEndpoint,
+  FetchStatus,
+  FlightAirline,
+  TravelDealsService,
+} from "./enums";
 import { API_URL, SERVICE_NAME } from "./constants";
 
 export function useSubmitSubscribeRequest() {
@@ -287,4 +293,41 @@ export function useGetCoeBiddingsInfo() {
   };
 
   return [fetchStatus, coeBiddingsInfo, getCoeBiddingsInfo] as const;
+}
+
+export function useGetTravelDealsInfo(service: TravelDealsService) {
+  const [fetchStatus, setFetchStatus] = useState(FetchStatus.Idle);
+  const [travelDealsInfo, setTravelDealsInfo] = useState<TravelDealsInfo>({
+    items: [],
+    updatedAt: "",
+    lastAvailableAt: "",
+  });
+  const getTravelDealsInfo = async () => {
+    try {
+      setFetchStatus(FetchStatus.Loading);
+
+      const axios = (await import("axios")).default;
+      const res = await axios.get(
+        `${API_URL}${ApiEndpoint.TravelDealsInfo}?service=${service}`,
+      );
+      const resData = res.data;
+
+      if (!resData || !resData?.updatedAt || !Array.isArray(resData?.items)) {
+        throw new Error("Invalid data");
+      }
+
+      setTravelDealsInfo({
+        ...resData,
+        updatedAt: formatDateTime(resData.updatedAt),
+        lastAvailableAt: resData.lastAvailableAt
+          ? formatDateTime(resData.lastAvailableAt)
+          : "",
+      });
+      setFetchStatus(FetchStatus.Success);
+    } catch (err) {
+      setFetchStatus(FetchStatus.Failure);
+    }
+  };
+
+  return [fetchStatus, travelDealsInfo, getTravelDealsInfo] as const;
 }

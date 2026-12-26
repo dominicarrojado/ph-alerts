@@ -48,6 +48,10 @@ export const TOPICS_MENU_ITEMS = [
     href: Routes.CebuPacificFlights,
   },
   {
+    title: "Traveloka Travel Deals",
+    href: Routes.TravelokaTravelDeals,
+  },
+  {
     title: "and more...",
     href: "",
   },
@@ -91,6 +95,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.TravelokaTravelDeals,
   },
   {
     id: SubscriptionTopic.TravelDealsPhilippineAirlines,

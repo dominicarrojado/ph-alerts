@@ -44,10 +44,11 @@ Category pages that mix Telegram and email use the `PageSeparator` component bet
 
 ## Topics
 
-| Topic                | Route                           | Channel                    |
-| -------------------- | ------------------------------- | -------------------------- |
-| Cebu Pacific Flights | `/topics/cebu-pacific-flights/` | Telegram only              |
-| Jetstar Flights      | `/topics/jetstar-flights/`      | Email (via subscribe page) |
+| Topic                  | Route                             | Channel                     |
+| ---------------------- | --------------------------------- | --------------------------- |
+| Cebu Pacific Flights   | `/topics/cebu-pacific-flights/`   | Telegram only               |
+| Jetstar Flights        | `/topics/jetstar-flights/`        | Email (via subscribe page)  |
+| Traveloka Travel Deals | `/topics/traveloka-travel-deals/` | Email (via Travel category) |
 
 ## Conventions
 
