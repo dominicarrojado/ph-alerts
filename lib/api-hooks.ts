@@ -6,6 +6,7 @@ import {
   DepositRatesInfo,
   Flights,
   FlightsInfo,
+  PrcResultsInfo,
   Subscription,
   SubscriptionTopics,
   TravelDealsInfo,
@@ -330,4 +331,35 @@ export function useGetTravelDealsInfo(service: TravelDealsService) {
   };
 
   return [fetchStatus, travelDealsInfo, getTravelDealsInfo] as const;
+}
+
+export function useGetPrcResultsInfo() {
+  const [fetchStatus, setFetchStatus] = useState(FetchStatus.Idle);
+  const [prcResultsInfo, setPrcResultsInfo] = useState<PrcResultsInfo>({
+    items: [],
+    updatedAt: "",
+  });
+  const getPrcResultsInfo = async () => {
+    try {
+      setFetchStatus(FetchStatus.Loading);
+
+      const axios = (await import("axios")).default;
+      const res = await axios.get(`${API_URL}${ApiEndpoint.PrcResultsInfo}`);
+      const resData = res.data;
+
+      if (!resData || !resData?.updatedAt || !Array.isArray(resData?.items)) {
+        throw new Error("Invalid data");
+      }
+
+      setPrcResultsInfo({
+        ...resData,
+        updatedAt: formatDateTime(resData.updatedAt),
+      });
+      setFetchStatus(FetchStatus.Success);
+    } catch (err) {
+      setFetchStatus(FetchStatus.Failure);
+    }
+  };
+
+  return [fetchStatus, prcResultsInfo, getPrcResultsInfo] as const;
 }
