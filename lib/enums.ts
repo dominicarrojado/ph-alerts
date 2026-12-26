@@ -10,6 +10,7 @@ export enum Routes {
   JetstarFlights = "/topics/jetstar-flights/",
   TravelokaTravelDeals = "/topics/traveloka-travel-deals/",
   PhilippineAirlinesTravelDeals = "/topics/philippine-airlines-travel-deals/",
+  PrcExamResults = "/topics/prc-exam-results/",
 }
 
 export enum FetchStatus {
@@ -30,6 +31,7 @@ export enum ApiEndpoint {
   FlightsInfo = "/flight-checker/flights-info",
   CoeBiddingsInfo = "/coe-checker/biddings-info",
   TravelDealsInfo = "/travel-deals-checker/travel-deals-info",
+  PrcResultsInfo = "/prc-results-checker/prc-results-info",
 }
 
 export enum SubscriptionTopic {

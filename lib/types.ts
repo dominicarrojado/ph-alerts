@@ -136,3 +136,17 @@ export type TravelDealsInfo = {
   updatedAt: string;
   lastAvailableAt: string;
 };
+
+export type PrcResult = {
+  title: string;
+  date: string;
+  body: string;
+  link: string;
+};
+
+export type PrcResults = Array<PrcResult>;
+
+export type PrcResultsInfo = {
+  items: PrcResults;
+  updatedAt: string;
+};
