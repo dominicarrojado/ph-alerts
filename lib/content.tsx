@@ -60,6 +60,10 @@ export const TOPICS_MENU_ITEMS = [
     href: Routes.PrcExamResults,
   },
   {
+    title: "Trip.com Travel Deals",
+    href: Routes.TripComTravelDeals,
+  },
+  {
     title: "and more...",
     href: "",
   },
@@ -90,6 +94,7 @@ export const NOTIFICATION_SETTINGS: NotificationSettings = [
         .
       </>
     ),
+    topicRoute: Routes.TripComTravelDeals,
   },
   {
     id: SubscriptionTopic.TravelDealsTravelokaPh,
